@@ -31,10 +31,10 @@
 
         <!-- Kapsul Menu Navigasi -->
         <div class="flex items-center gap-5 sm:gap-9 px-6 sm:px-9 py-3 rounded-full bg-white/30 dark:bg-white/5 backdrop-blur-xl border border-white/60 dark:border-white/15 shadow-lg shadow-black/5 text-xs sm:text-sm font-semibold">
-            <a href="#beranda" class="hover:text-[#065F46] dark:hover:text-[#4ADE80] transition" data-i18n="nav_home">Beranda</a>
-            <a href="#profile" class="hover:text-[#065F46] dark:hover:text-[#4ADE80] transition" data-i18n="nav_profile">Profil</a>
-            <a href="#proyek" class="hover:text-[#065F46] dark:hover:text-[#4ADE80] transition" data-i18n="nav_projects">Proyek</a>
-            <a href="#sertifikat" class="hover:text-[#065F46] dark:hover:text-[#4ADE80] transition" data-i18n="nav_certs">Sertifikat</a>
+            <a href="#beranda" class="nav-link active hover:text-[#065F46] dark:hover:text-[#4ADE80] transition" data-i18n="nav_home">Beranda</a>
+            <a href="#profile" class="nav-link hover:text-[#065F46] dark:hover:text-[#4ADE80] transition" data-i18n="nav_profile">Profil</a>
+            <a href="#proyek" class="nav-link hover:text-[#065F46] dark:hover:text-[#4ADE80] transition" data-i18n="nav_projects">Proyek</a>
+            <a href="#sertifikat" class="nav-link hover:text-[#065F46] dark:hover:text-[#4ADE80] transition" data-i18n="nav_certs">Sertifikat</a>
         </div>
 
         <!-- Tombol Toggle Bahasa (ID / EN) -->
@@ -356,7 +356,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             
             <!-- Proyek 01: PolyGame Cafe -->
-            <article class="flex flex-col justify-between p-6 rounded-3xl border-2 border-[#065F46] dark:border-[#34D399] bg-white/50 dark:bg-white/5 backdrop-blur-sm">
+            <article class="reveal flex flex-col justify-between p-6 rounded-3xl border-2 border-[#065F46] dark:border-[#34D399] bg-white/50 dark:bg-white/5 backdrop-blur-sm">
                 <div>
                     <div class="aspect-video w-full rounded-2xl overflow-hidden bg-[#D1FAE5] dark:bg-white/10 mb-5 border border-black/10">
                         <img src="./assets/images/proyek-poly-boardgame-cafe.png" alt="Sistem Informasi PolyGame Cafe" class="w-full h-full object-cover">
@@ -386,7 +386,7 @@
             </article>
 
             <!-- Proyek 02: PlayZone -->
-            <article class="flex flex-col justify-between p-6 rounded-3xl border-2 border-[#8B68F4] bg-white/50 dark:bg-white/5 backdrop-blur-sm">
+            <article class="reveal reveal-delay flex flex-col justify-between p-6 rounded-3xl border-2 border-[#8B68F4] bg-white/50 dark:bg-white/5 backdrop-blur-sm">
                 <div>
                     <div class="aspect-video w-full rounded-2xl overflow-hidden bg-[#EDE9FE] dark:bg-white/10 mb-5 border border-black/10">
                         <img src="./assets/images/proyek-playzone.png" alt="Platform Reservasi PlayZone" class="w-full h-full object-cover">
@@ -417,7 +417,7 @@
             </article>
 
             <!-- Proyek 03: Virtual Reality EduAgro -->
-            <article class="flex flex-col justify-between p-6 rounded-3xl border-2 border-[#0EA5E9] bg-white/50 dark:bg-white/5 backdrop-blur-sm">
+            <article class="reveal flex flex-col justify-between p-6 rounded-3xl border-2 border-[#0EA5E9] bg-white/50 dark:bg-white/5 backdrop-blur-sm">
                 <div>
                     <div class="aspect-video w-full rounded-2xl overflow-hidden bg-[#E0F2FE] dark:bg-white/10 mb-5 border border-black/10">
                         <img src="./assets/images/proyek-nalarruang.png" alt="Sistem Informasi NalarRuang" class="w-full h-full object-cover">
@@ -449,7 +449,7 @@
             </article>
 
             <!-- Proyek 04: SignaCheck / SIDIKTA -->
-            <article class="flex flex-col justify-between p-6 rounded-3xl border-2 border-[#0EA5E9] bg-white/50 dark:bg-white/5 backdrop-blur-sm">
+            <article class="reveal reveal-delay flex flex-col justify-between p-6 rounded-3xl border-2 border-[#0EA5E9] bg-white/50 dark:bg-white/5 backdrop-blur-sm">
                 <div>
                     <div class="aspect-video w-full rounded-2xl overflow-hidden bg-[#E0F2FE] dark:bg-white/10 mb-5 border border-black/10">
                         <img src="./assets/images/proyek-signacheck.png" alt="SignaCheck — Pendeteksi Tanda Tangan Palsu Berbasis Web" class="w-full h-full object-cover">
@@ -512,21 +512,21 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             
             <!-- Sertifikat 01: BNSP Junior Web Developer -->
-            <article data-category="prestasi" class="cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#3B82F6] bg-white/50 dark:bg-white/5">
+            <article data-category="prestasi" class="reveal cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#3B82F6] bg-white/50 dark:bg-white/5">
                 <div>
                     <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#E0E7FF] dark:bg-white/10 mb-4 border border-black/10">
                         <img src="./assets/images/sertifikat-bnsp.jpeg" alt="Sertifikat BNSP Junior Web Developer" class="w-full h-full object-cover">
                     </div>
-                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1">
+                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1" data-i18n="cert1_title">
                         Sertifikasi Kompetensi Junior Web Developer
                     </h3>
-                    <p class="text-xs opacity-75 mb-4">
+                    <p class="text-xs opacity-75 mb-4" data-i18n="cert1_desc">
                         Badan Nasional Sertifikasi Profesi (BNSP) · 2024 – 2027
                     </p>
                 </div>
                 <div>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="px-3 py-0.5 rounded-full bg-[#BFDBFE] text-[#11151C] text-xs font-bold">Kompetensi</span>
+                        <span class="px-3 py-0.5 rounded-full bg-[#BFDBFE] text-[#11151C] text-xs font-bold" data-i18n="badge_competency">Kompetensi</span>
                         <span class="px-3 py-0.5 rounded-full bg-[#FDE68A] text-[#11151C] text-xs font-bold">BNSP</span>
                     </div>
                     <button onclick="openCertModal('./assets/images/sertifikat-bnsp.jpeg', 'Sertifikasi Kompetensi Junior Web Developer — BNSP')"
@@ -538,22 +538,22 @@
             </article>
 
             <!-- Sertifikat 02: Juara 2 Esai Marine Science Writing -->
-            <article data-category="prestasi" class="cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#10B981] bg-white/50 dark:bg-white/5">
+            <article data-category="prestasi" class="reveal reveal-delay cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#10B981] bg-white/50 dark:bg-white/5">
                 <div>
                     <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#D1FAE5] dark:bg-white/10 mb-4 border border-black/10">
                         <img src="./assets/images/Adzkia_Nifa_Adha_Juara-2_Individu.png" alt="Juara 2 Esai Marine Science Writing 2025" class="w-full h-full object-cover">
                     </div>
-                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1">
+                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1" data-i18n="cert2_title">
                         Juara 2 — Esai Marine Science Writing 2025
                     </h3>
-                    <p class="text-xs opacity-75 mb-4">
+                    <p class="text-xs opacity-75 mb-4" data-i18n="cert2_desc">
                         Universitas Trunojoyo Madura · Tingkat Nasional · 2025
                     </p>
                 </div>
                 <div>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="px-3 py-0.5 rounded-full bg-[#A7F3D0] text-[#11151C] text-xs font-bold">Prestasi</span>
-                        <span class="px-3 py-0.5 rounded-full bg-[#FDE68A] text-[#11151C] text-xs font-bold">Juara 2</span>
+                        <span class="px-3 py-0.5 rounded-full bg-[#A7F3D0] text-[#11151C] text-xs font-bold" data-i18n="badge_achievement">Prestasi</span>
+                        <span class="px-3 py-0.5 rounded-full bg-[#FDE68A] text-[#11151C] text-xs font-bold" data-i18n="badge_2nd">Juara 2</span>
                     </div>
                     <button onclick="openCertModal('./assets/images/Adzkia_Nifa_Adha_Juara-2_Individu.png', 'Juara 2 — Esai Marine Science Writing 2025')"
                         class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold transition cursor-pointer">
@@ -564,7 +564,7 @@
             </article>
 
             <!-- Sertifikat 03: Best Presentation IMBUSION 2025 -->
-            <article data-category="prestasi" class="cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#8B68F4] bg-white/50 dark:bg-white/5">
+            <article data-category="prestasi" class="reveal cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#8B68F4] bg-white/50 dark:bg-white/5">
                 <div>
                     <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#EDE9FE] dark:bg-white/10 mb-4 border border-black/10">
                         <img src="./assets/images/Adzkia_Nifa_Adha_Best_Presentation.png" alt="Best Presentation IMBUSION 2025" class="w-full h-full object-cover">
@@ -572,13 +572,13 @@
                     <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1">
                         Best Presentation — IMBUSION 2025
                     </h3>
-                    <p class="text-xs opacity-75 mb-4">
+                    <p class="text-xs opacity-75 mb-4" data-i18n="cert3_desc">
                         Universitas Negeri Surabaya (UNESA) · Tingkat Nasional · 2025
                     </p>
                 </div>
                 <div>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="px-3 py-0.5 rounded-full bg-[#DDD6FE] text-[#11151C] text-xs font-bold">Prestasi</span>
+                        <span class="px-3 py-0.5 rounded-full bg-[#DDD6FE] text-[#11151C] text-xs font-bold" data-i18n="badge_achievement">Prestasi</span>
                         <span class="px-3 py-0.5 rounded-full bg-[#FDE68A] text-[#11151C] text-xs font-bold">Best Presentation</span>
                     </div>
                     <button onclick="openCertModal('./assets/images/Adzkia_Nifa_Adha_Best_Presentation.png', 'Best Presentation — IMBUSION 2025')"
@@ -590,21 +590,21 @@
             </article>
 
             <!-- Sertifikat 04: Silver Medal -->
-            <article data-category="prestasi" class="cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#0EA5E9] bg-white/50 dark:bg-white/5">
+            <article data-category="prestasi" class="reveal reveal-delay cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#0EA5E9] bg-white/50 dark:bg-white/5">
                 <div>
                     <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#E0F2FE] dark:bg-white/10 mb-4 border border-black/10">
                         <img src="./assets/images/Adzkia_Nifa_Adha_Silver_Medal.png" alt="Silver Medal Competition" class="w-full h-full object-cover">
                     </div>
-                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1">
+                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1" data-i18n="cert4_title">
                         Silver Medal — Kompetisi Karya Ilmiah / Esai
                     </h3>
-                    <p class="text-xs opacity-75 mb-4">
+                    <p class="text-xs opacity-75 mb-4" data-i18n="cert4_desc">
                         Penghargaan Medali Perak · Tingkat Nasional
                     </p>
                 </div>
                 <div>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="px-3 py-0.5 rounded-full bg-[#BAE6FD] text-[#11151C] text-xs font-bold">Prestasi</span>
+                        <span class="px-3 py-0.5 rounded-full bg-[#BAE6FD] text-[#11151C] text-xs font-bold" data-i18n="badge_achievement">Prestasi</span>
                         <span class="px-3 py-0.5 rounded-full bg-[#E2E8F0] text-[#11151C] text-xs font-bold">Silver Medal</span>
                     </div>
                     <button onclick="openCertModal('./assets/images/Adzkia_Nifa_Adha_Silver_Medal.png', 'Silver Medal — Kompetisi Karya Ilmiah / Esai')"
@@ -616,22 +616,22 @@
             </article>
 
             <!-- Sertifikat 05: Kepala Divisi PR & Relationship -->
-            <article data-category="panitia" class="cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#FB7185] bg-white/50 dark:bg-white/5">
+            <article data-category="panitia" class="reveal cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#FB7185] bg-white/50 dark:bg-white/5">
                 <div>
                     <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#FFE4E6] dark:bg-white/10 mb-4 border border-black/10">
                         <img src="./assets/images/Adzkia_Nifa_Adha_Kadiv.png" alt="Kepala Divisi Micro Technology Education" class="w-full h-full object-cover">
                     </div>
-                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1">
+                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1" data-i18n="cert5_title">
                         Kepala Divisi PR & Relationship — MTE
                     </h3>
-                    <p class="text-xs opacity-75 mb-4">
+                    <p class="text-xs opacity-75 mb-4" data-i18n="cert5_desc">
                         Micro Technology Education · Sekolah Vokasi IPB
                     </p>
                 </div>
                 <div>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="px-3 py-0.5 rounded-full bg-[#FECDD3] text-[#11151C] text-xs font-bold">Kepanitiaan</span>
-                        <span class="px-3 py-0.5 rounded-full bg-[#FDE68A] text-[#11151C] text-xs font-bold">Kepala Divisi</span>
+                        <span class="px-3 py-0.5 rounded-full bg-[#FECDD3] text-[#11151C] text-xs font-bold" data-i18n="badge_committee">Kepanitiaan</span>
+                        <span class="px-3 py-0.5 rounded-full bg-[#FDE68A] text-[#11151C] text-xs font-bold" data-i18n="badge_head">Kepala Divisi</span>
                     </div>
                     <button onclick="openCertModal('./assets/images/Adzkia_Nifa_Adha_Kadiv.png', 'Kepala Divisi PR & Relationship — Micro Technology Education')"
                         class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold transition cursor-pointer">
@@ -642,22 +642,22 @@
             </article>
 
             <!-- Sertifikat 06: Staff Divisi Dokumentasi & Dekorasi -->
-            <article data-category="panitia" class="cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#F97316] bg-white/50 dark:bg-white/5">
+            <article data-category="panitia" class="reveal reveal-delay cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#F97316] bg-white/50 dark:bg-white/5">
                 <div>
                     <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#FFEDD5] dark:bg-white/10 mb-4 border border-black/10">
                         <img src="./assets/images/Adzkia_Nifa_Adha_Staff_DD.png" alt="Staff Divisi Dokumentasi & Dekorasi" class="w-full h-full object-cover">
                     </div>
-                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1">
+                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1" data-i18n="cert6_title">
                         Staff Divisi Dokumentasi & Dekorasi
                     </h3>
-                    <p class="text-xs opacity-75 mb-4">
+                    <p class="text-xs opacity-75 mb-4" data-i18n="cert6_desc">
                         Ormawa Expo · BEM Sekolah Vokasi IPB
                     </p>
                 </div>
                 <div>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="px-3 py-0.5 rounded-full bg-[#FED7AA] text-[#11151C] text-xs font-bold">Kepanitiaan</span>
-                        <span class="px-3 py-0.5 rounded-full bg-[#E0F2FE] text-[#11151C] text-xs font-bold">Staff DD</span>
+                        <span class="px-3 py-0.5 rounded-full bg-[#FED7AA] text-[#11151C] text-xs font-bold" data-i18n="badge_committee">Kepanitiaan</span>
+                        <span class="px-3 py-0.5 rounded-full bg-[#E0F2FE] text-[#11151C] text-xs font-bold" data-i18n="badge_dd">Staff DD</span>
                     </div>
                     <button onclick="openCertModal('./assets/images/Adzkia_Nifa_Adha_Staff_DD.png', 'Staff Divisi Dokumentasi & Dekorasi — Ormawa Expo BEM SV IPB')"
                         class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold transition cursor-pointer">
@@ -668,24 +668,24 @@
             </article>
 
             <!-- Sertifikat 07: Staff Divisi Acara -->
-            <article data-category="panitia" class="cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#14B8A6] bg-white/50 dark:bg-white/5">
+            <article data-category="panitia" class="reveal cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#14B8A6] bg-white/50 dark:bg-white/5">
                 <div>
                     <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#CCFBF1] dark:bg-white/10 mb-4 border border-black/10">
                         <img src="./assets/images/Adzkia_Nifa_Adha_staff_Acara.png" alt="Staff Divisi Acara" class="w-full h-full object-cover">
                     </div>
-                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1">
+                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1" data-i18n="cert7_title">
                         Staff Divisi Acara PPRW
                     </h3>
-                    <p class="text-xs opacity-75 mb-4">
+                    <p class="text-xs opacity-75 mb-4" data-i18n="cert7_desc">
                         Kepanitiaan Pemilihan Raya Wilayah Sekolah Vokasi IPB · DPM Sekolah Vokasi IPB 2024
                     </p>
                 </div>
                 <div>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="px-3 py-0.5 rounded-full bg-[#99F6E4] text-[#11151C] text-xs font-bold">Kepanitiaan</span>
-                        <span class="px-3 py-0.5 rounded-full bg-[#FEF08A] text-[#11151C] text-xs font-bold">Staff Acara</span>
+                        <span class="px-3 py-0.5 rounded-full bg-[#99F6E4] text-[#11151C] text-xs font-bold" data-i18n="badge_committee">Kepanitiaan</span>
+                        <span class="px-3 py-0.5 rounded-full bg-[#FEF08A] text-[#11151C] text-xs font-bold" data-i18n="badge_event">Staff Acara</span>
                     </div>
-                    <button onclick="openCertModal('./assets/images/Adzkia_Nifa_Adha_Staff_Acara.png', 'Staff Divisi Acara')"
+                    <button onclick="openCertModal('./assets/images/Adzkia_Nifa_Adha_staff_Acara.png', 'Staff Divisi Acara')"
                         class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold transition cursor-pointer">
                         <span data-i18n="view_cert">Lihat Sertifikat</span>
                         <span>↗</span>

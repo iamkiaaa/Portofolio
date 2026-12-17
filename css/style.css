@@ -1368,6 +1368,25 @@
 .animate-marquee:hover {
   animation-play-state: paused;
 }
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay {
+  transition-delay: 0.15s;
+}
+.nav-link.active {
+  color: #065F46;
+  font-weight: 700;
+}
+.dark .nav-link.active {
+  color: #4ADE80;
+}
 @property --tw-border-style {
   syntax: "*";
   inherits: false;

@@ -79,7 +79,30 @@ const translations = {
         proj4_desc: 'Pengolahan 2.930 data properti menggunakan alur CRISP-DM (Regresi Linear, Decision Tree, K-Means) yang disajikan dalam bentuk laporan web statis HTML5 & CSS3 interaktif.',
         view_source: 'Lihat Sumber Proyek',
         certs_title: 'Sertifikat',
-        certs_subtitle: 'Dokumentasi sertifikasi kompetensi, prestasi kompetisi, serta kegiatan lainnya.',
+        certs_subtitle: 'Dokumentasi sertifikasi kompetensi, prestasi kompetisi, serta pengalaman kepanitiaan.',
+        filter_all: 'Semua (7)',
+        filter_award: 'Kompetensi & Prestasi',
+        filter_org: 'Kepanitiaan',
+        badge_competency: 'Kompetensi',
+        badge_achievement: 'Prestasi',
+        badge_committee: 'Kepanitiaan',
+        badge_2nd: 'Juara 2',
+        badge_head: 'Kepala Divisi',
+        badge_dd: 'Staff DD',
+        badge_event: 'Staff Acara',
+        cert1_title: 'Sertifikasi Kompetensi Junior Web Developer',
+        cert1_desc: 'Badan Nasional Sertifikasi Profesi (BNSP) · 2024 – 2027',
+        cert2_title: 'Juara 2 — Esai Marine Science Writing 2025',
+        cert2_desc: 'Universitas Trunojoyo Madura · Tingkat Nasional · 2025',
+        cert3_desc: 'Universitas Negeri Surabaya (UNESA) · Tingkat Nasional · 2025',
+        cert4_title: 'Silver Medal — Kompetisi Karya Ilmiah / Esai',
+        cert4_desc: 'Penghargaan Medali Perak · Tingkat Nasional',
+        cert5_title: 'Kepala Divisi PR & Relationship — MTE',
+        cert5_desc: 'Micro Technology Education · Sekolah Vokasi IPB',
+        cert6_title: 'Staff Divisi Dokumentasi & Dekorasi',
+        cert6_desc: 'Ormawa Expo · BEM Sekolah Vokasi IPB',
+        cert7_title: 'Staff Divisi Acara PPRW',
+        cert7_desc: 'Kepanitiaan Pemilihan Raya Wilayah Sekolah Vokasi IPB · DPM Sekolah Vokasi IPB 2024',
         view_cert: 'Lihat Sertifikat',
         floating_cv: 'Lihat CV',
     },
@@ -103,7 +126,30 @@ const translations = {
         view_source: 'View Project Source',
         view: 'View Project',
         certs_title: 'Certificates',
-        certs_subtitle: 'Documentation of competency certifications, competition awards, and other credentials.',
+        certs_subtitle: 'Documentation of competency certifications, competition awards, and committee experience.',
+        filter_all: 'All (7)',
+        filter_award: 'Competency & Awards',
+        filter_org: 'Committee',
+        badge_competency: 'Competency',
+        badge_achievement: 'Achievement',
+        badge_committee: 'Committee',
+        badge_2nd: '2nd Place',
+        badge_head: 'Division Head',
+        badge_dd: 'Doc & Decor Staff',
+        badge_event: 'Event Staff',
+        cert1_title: 'Junior Web Developer Competency Certification',
+        cert1_desc: 'National Professional Certification Agency (BNSP) · 2024 – 2027',
+        cert2_title: '2nd Place — Marine Science Writing Essay 2025',
+        cert2_desc: 'Universitas Trunojoyo Madura · National Level · 2025',
+        cert3_desc: 'Universitas Negeri Surabaya (UNESA) · National Level · 2025',
+        cert4_title: 'Silver Medal — Scientific Paper / Essay Competition',
+        cert4_desc: 'Silver Medal Award · National Level',
+        cert5_title: 'Head of PR & Relationship Division — MTE',
+        cert5_desc: 'Micro Technology Education · Vocational School of IPB',
+        cert6_title: 'Documentation & Decoration Division Staff',
+        cert6_desc: 'Ormawa Expo · Student Executive Board (BEM), Vocational School of IPB',
+        cert7_title: 'Event Division Staff — PPRW',
+        cert7_desc: 'Regional General Election Committee · Student Representative Council (DPM), Vocational School of IPB 2024',
         view_cert: 'View Certificate',
         floating_cv: 'View Resume',
     }
@@ -140,3 +186,45 @@ function filterCerts(category, activeBtn) {
         }
     });
 }
+
+const revealElements = document.querySelectorAll('.reveal');
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target); // Supaya animasi jalan 1x saja (tidak hilang lagi saat scroll balik)
+        }
+    });
+}, {
+    threshold: 0.15 // Animasi mulai saat 15% bagian elemen sudah masuk ke layar
+});
+
+revealElements.forEach((el) => observer.observe(el));
+
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+function updateActiveNav() {
+    let currentSection = '';
+    const scrollPos = window.scrollY + 120; // Offset tinggi navbar supaya perpindahan pas
+
+    sections.forEach((section) => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.offsetHeight;
+
+        if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+            currentSection = section.getAttribute('id');
+        }
+    });
+
+    navLinks.forEach((link) => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${currentSection}`) {
+            link.classList.add('active');
+        }
+    });
+}
+
+window.addEventListener('scroll', updateActiveNav);
+window.addEventListener('load', updateActiveNav); // Langsung aktif saat halaman pertama dibuka
