@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio | Adzkia Nifa Adha</title>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind Output CSS -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="relative z-0 bg-[#F7F5E8] text-[#11151C] dark:bg-[#11151C] dark:text-[#F7F5E8] transition-colors duration-300 overflow-x-hidden selection:bg-[#065F46] selection:text-white">
+
+    <!-- ==================== NAVBAR MELAYANG (GLASS EFFECT) ==================== -->
+    <nav class="fixed top-6 left-0 right-0 z-50 flex items-center justify-center gap-3 sm:gap-4 px-4">
+        <!-- Tombol Toggle Dark / Light Mode -->
+        <button id="theme-toggle" aria-label="Ganti Tema"
+            class="w-11 h-11 rounded-full bg-white/30 dark:bg-white/5 backdrop-blur-xl border border-white/60 dark:border-white/15 shadow-lg shadow-black/5 flex items-center justify-center hover:scale-105 transition cursor-pointer">
+            <!-- Ikon Matahari (Muncul saat Dark Mode) -->
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block text-[#F7F5E8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <!-- Ikon Bulan/Tema (Muncul saat Light Mode) -->
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden text-[#11151C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+        </button>
+
+        <!-- Kapsul Menu Navigasi -->
+        <div class="flex items-center gap-5 sm:gap-9 px-6 sm:px-9 py-3 rounded-full bg-white/30 dark:bg-white/5 backdrop-blur-xl border border-white/60 dark:border-white/15 shadow-lg shadow-black/5 text-xs sm:text-sm font-semibold">
+            <a href="#beranda" class="hover:text-[#065F46] dark:hover:text-[#4ADE80] transition" data-i18n="nav_home">Beranda</a>
+            <a href="#profile" class="hover:text-[#065F46] dark:hover:text-[#4ADE80] transition" data-i18n="nav_profile">Profil</a>
+            <a href="#proyek" class="hover:text-[#065F46] dark:hover:text-[#4ADE80] transition" data-i18n="nav_projects">Proyek</a>
+            <a href="#sertifikat" class="hover:text-[#065F46] dark:hover:text-[#4ADE80] transition" data-i18n="nav_certs">Sertifikat</a>
+        </div>
+
+        <!-- Tombol Toggle Bahasa (ID / EN) -->
+        <button id="lang-toggle" aria-label="Ganti Bahasa"
+            class="w-11 h-11 rounded-full bg-white/30 dark:bg-white/5 backdrop-blur-xl border border-white/60 dark:border-white/15 shadow-lg shadow-black/5 flex items-center justify-center text-xs sm:text-sm font-bold hover:scale-105 transition cursor-pointer">
+            ID
+        </button>
+    </nav>
+
+    <!-- ==================== SECTION 1: COVER / BERANDA ==================== -->
+    <header id="beranda" class="relative min-h-screen flex flex-col items-center justify-center px-6 pt-28 pb-16 text-center overflow-hidden">
+        
+        <!-- Aset Dekoratif Abstrak Kiri -->
+        <img src="./assets/svg/Abstract-double-loop.svg" alt="" 
+             class="pointer-events-none select-none absolute -left-24 -top-20 md:-left-32 md:-top-24 w-80 md:w-[540px] lg:w-[640px] -z-10">
+
+        <!-- Wadah Utama Judul + Badge Melayang -->
+        <div class="relative inline-block my-12 md:my-16">
+            
+            <!-- 1. Badge Laravel (Kiri Atas) -->
+            <span class="hidden md:inline-block absolute -top-12 -left-16 -rotate-6 px-6 py-2 rounded-full bg-[#8B68F4] text-[#11151C] text-base font-bold shadow-sm">
+                Laravel
+            </span>
+
+            <!-- 2. Kelompok Badge Berdekatan: PostgreSQL & MySQL (Kanan Atas) -->
+            <div class="hidden md:flex flex-col items-end absolute -top-20 -right-16 z-10">
+                <span class="-rotate-3 px-6 py-2 rounded-full bg-[#84CC16] text-[#11151C] text-base font-bold shadow-sm mr-8">
+                    PostgreSQL
+                </span>
+                <span class="rotate-6 -mt-1.5 px-6 py-2 rounded-full bg-[#F97316] text-[#11151C] text-base font-bold shadow-sm">
+                    MySQL
+                </span>
+            </div>
+
+            <!-- Kotak Selection Box ala Figma -->
+            <div class="relative border-[2.5px] border-[#065F46] dark:border-[#34D399] px-8 py-5 sm:px-14 sm:py-7 md:px-20 md:py-8">
+                <!-- 4 Titik Sudut Kotak -->
+                <span class="w-3.5 h-3.5 bg-[#065F46] dark:bg-[#34D399] absolute -top-2 -left-2"></span>
+                <span class="w-3.5 h-3.5 bg-[#065F46] dark:bg-[#34D399] absolute -top-2 -right-2"></span>
+                <span class="w-3.5 h-3.5 bg-[#065F46] dark:bg-[#34D399] absolute -bottom-2 -left-2"></span>
+                <span class="w-3.5 h-3.5 bg-[#065F46] dark:bg-[#34D399] absolute -bottom-2 -right-2"></span>
+
+                <h1 class="text-5xl sm:text-7xl md:text-8xl lg:text-[115px] leading-none font-extrabold tracking-tight text-[#065F46] dark:text-[#4ADE80]">
+                    Portfolio
+                </h1>
+            </div>
+
+            <!-- 3. Kelompok Badge Berdekatan: Adzkia Nifa Adha & 2026 (Kiri Bawah) -->
+            <div class="hidden md:flex items-center absolute -bottom-14 -left-28 z-10">
+                <span class="-rotate-3 px-6 py-2 rounded-full bg-[#FB7185] text-[#11151C] text-base font-bold shadow-sm">
+                    Adzkia Nifa Adha
+                </span>
+                <span class="-ml-3 mt-5 px-5 py-2 rounded-full bg-[#E879F9] text-[#11151C] text-base font-bold shadow-sm">
+                    2026
+                </span>
+            </div>
+
+            <!-- 4. Badge Web Development dengan Ikon Cursor di Pojok Kiri Atas -->
+            <div class="hidden md:inline-block absolute -bottom-9 right-4 z-10">
+                <svg class="w-6 h-6 text-[#0EA5E9] absolute -top-4 -left-3 drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M4 2L20 10.5L12.5 13L9.5 20.5L4 2Z" />
+                </svg>
+                <span class="inline-block px-7 py-2 rounded-full bg-[#0EA5E9] text-[#11151C] text-base font-bold shadow-sm">
+                    Web Development
+                </span>
+            </div>
+
+            <!-- 5. Badge Open For Internship (Kanan Bawah) -->
+            <span class="hidden md:inline-flex items-center gap-2 absolute -bottom-20 -right-14 rotate-3 px-5 py-2 rounded-full bg-[#14B8A6] text-[#11151C] text-sm font-bold shadow-sm">
+                <span class="w-4 h-4 rounded-full bg-[#11151C] text-[#14B8A6] flex items-center justify-center text-[11px] font-extrabold">i</span>
+                Open For Internship
+            </span>
+        </div>
+
+        <!-- Tampilan Badge Khusus Mobile -->
+        <div class="flex md:hidden flex-wrap justify-center gap-2 mt-4 mb-6 max-w-sm">
+            <span class="px-3.5 py-1 rounded-full bg-[#FB7185] text-[#11151C] text-xs font-bold">Adzkia Nifa Adha</span>
+            <span class="px-3.5 py-1 rounded-full bg-[#0EA5E9] text-[#11151C] text-xs font-bold">Web Development</span>
+            <span class="px-3.5 py-1 rounded-full bg-[#8B68F4] text-[#11151C] text-xs font-bold">Laravel</span>
+            <span class="px-3.5 py-1 rounded-full bg-[#F97316] text-[#11151C] text-xs font-bold">MySQL</span>
+            <span class="px-3.5 py-1 rounded-full bg-[#14B8A6] text-[#11151C] text-xs font-bold">Open For Internship</span>
+        </div>
+
+        <!-- Kalimat Tagline Utama -->
+        <p class="mt-12 md:mt-20 max-w-2xl text-sm sm:text-base md:text-lg font-bold leading-relaxed" data-i18n="hero_desc">
+            Membangun Aplikasi Web Yang Terstruktur, Aman, Dan Skalabel Dengan Fondasi Sistem Backend Yang Andal Menggunakan PHP, Laravel, Dan MySQL
+        </p>
+    </header>
+
+    <!-- ==================== PEMBUNGKUS MARQUEE 1 + PROFILE ==================== -->
+    <div class="relative w-full">
+        
+        <!-- Aset Abstrak Kanan (Di Belakang Teks & Melintas dari Cover ke Sisi Kanan Profile) -->
+        <img src="./assets/svg/Abstract-loop.svg" alt="" 
+             class="pointer-events-none select-none absolute -right-28 -top-24 md:-right-36 md:-top-32 w-72 md:w-[440px] lg:w-[500px] -z-10 opacity-90">
+
+        <!-- MARQUEE PEMISAH 1 -->
+        <div class="relative z-10 w-full bg-[#BE123C] text-white py-3.5 overflow-hidden border-y border-black/10">
+            <div class="animate-marquee flex items-center gap-8 text-lg sm:text-xl font-extrabold tracking-wider uppercase">
+                <span>SKILL</span>
+                <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+                <span>EDUCATION</span>
+                <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+                <span>PROFILE</span>
+                <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+                <span>SKILL</span>
+                <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+                <span>EDUCATION</span>
+                <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+                <span>PROFILE</span>
+                <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+                <!-- Duplikasi untuk looping tanpa putus -->
+                <span>SKILL</span>
+                <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+                <span>EDUCATION</span>
+                <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+                <span>PROFILE</span>
+                <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+                <span>SKILL</span>
+                <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+                <span>EDUCATION</span>
+                <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+                <span>PROFILE</span>
+                <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            </div>
+        </div>
+
+        <!-- SECTION 2: PROFILE -->
+        <section id="profile" class="relative z-10 max-w-6xl mx-auto px-6 py-24">
+            <h2 class="text-4xl sm:text-5xl font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-12" data-i18n="profile_title">
+                Profile
+            </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- Kolom Kiri: Bingkai Foto Ala Figma + Bio -->
+                <div class="lg:col-span-5 flex flex-col items-start">
+                    <div class="relative w-full max-w-xs border-2 border-[#3B82F6] p-2 bg-[#F7F5E8] dark:bg-[#11151C]">
+                        <!-- 4 Titik Sudut Biru -->
+                        <span class="w-2.5 h-2.5 bg-[#3B82F6] absolute -top-1.5 -left-1.5"></span>
+                        <span class="w-2.5 h-2.5 bg-[#3B82F6] absolute -top-1.5 -right-1.5"></span>
+                        <span class="w-2.5 h-2.5 bg-[#3B82F6] absolute -bottom-1.5 -left-1.5"></span>
+                        <span class="w-2.5 h-2.5 bg-[#3B82F6] absolute -bottom-1.5 -right-1.5"></span>
+
+                        <!-- Foto Profil (Sesuaikan nama file foto di folder assets/images/) -->
+                        <div class="aspect-square w-full overflow-hidden bg-black/5 dark:bg-white/5">
+                            <img src="./assets/images/profil.png" alt="Adzkia Nifa Adha" class="w-full h-full object-cover">
+                        </div>
+
+                        <!-- Label Nama Melayang di Bingkai + Ikon Kursor -->
+                        <div class="absolute bottom-5 -left-4 inline-block">
+                            <!-- Ikon Kursor Biru Menunjuk ke Foto (Kanan Atas) -->
+                            <svg class="w-5 h-5 text-[#0EA5E9] absolute -top-3.5 -right-3 drop-shadow-sm rotate-90" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M4 2L20 10.5L12.5 13L9.5 20.5L4 2Z" />
+                            </svg>
+                            <span class="inline-block px-4 py-1 rounded-full bg-[#0EA5E9] text-[#11151C] text-xs font-extrabold shadow-md">
+                                Adzkia Nifa Adha
+                            </span>
+                        </div>
+                    </div>
+
+                    <p class="mt-6 text-sm sm:text-base leading-relaxed text-[#11151C]/85 dark:text-[#F7F5E8]/85" data-i18n="profile_bio">
+                        Mahasiswa Rekayasa Perangkat Lunak tersertifikasi Junior Web Developer (BNSP) yang berfokus pada web development. Terbiasa mengasah skill lewat proyek kuliah dan personal, adaptif memanfaatkan AI, serta memiliki komunikasi dan teamwork yang baik. Saat ini saya terbuka untuk peluang magang dan siap berkontribusi bersama tim Anda.
+                    </p>
+                </div>
+
+                <!-- Kolom Kanan: Education, Skill, Contact -->
+                <div class="lg:col-span-7 flex flex-col gap-9">
+                    <!-- Education -->
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-4" data-i18n="edu_title">Education</h3>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-5 py-3.5 rounded-full border-2 border-[#3B82F6] bg-[#F7F5E8] dark:bg-[#11151C] text-sm font-bold">
+                            <div class="flex items-center gap-3">
+                                <img src="./assets/svg/mdi_school.svg" alt="" class="w-5 h-5 dark:invert">
+                                <span>D4 Teknologi Rekayasa Perangkat Lunak</span>
+                            </div>
+                            <span class="text-[#065F46] dark:text-[#4ADE80] sm:text-right">Sekolah Vokasi IPB</span>
+                        </div>
+                    </div>
+
+                    <!-- Skill -->
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-4" data-i18n="skill_title">Skill</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-5 py-1.5 rounded-full bg-[#FDA4AF] text-[#11151C] text-sm font-bold">HTML5</span>
+                            <span class="px-5 py-1.5 rounded-full bg-[#93C5FD] text-[#11151C] text-sm font-bold">CSS3</span>
+                            <span class="px-5 py-1.5 rounded-full bg-[#C4B5FD] text-[#11151C] text-sm font-bold">Bootstrap</span>
+                            <span class="px-5 py-1.5 rounded-full bg-[#FECACA] text-[#11151C] text-sm font-bold">Laravel</span>
+                            <span class="px-5 py-1.5 rounded-full bg-[#FDE68A] text-[#11151C] text-sm font-bold">MySQL</span>
+                            <span class="px-5 py-1.5 rounded-full bg-[#99F6E4] text-[#11151C] text-sm font-bold">PostgreSQL</span>
+                            <span class="px-5 py-1.5 rounded-full bg-[#BEF264] text-[#11151C] text-sm font-bold">GitHub</span>
+                        </div>
+                    </div>
+
+                    <!-- Contact -->
+                    <div>
+                        <h3 class="text-2xl font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-4" data-i18n="contact_title">Contact</h3>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <!-- Wadah Utama: Baris sejajar (Kolom Email+LinkedIn di kiri, GitHub di kanan) -->
+                            <div class="flex flex-wrap items-start justify-center gap-4">
+
+                                <!-- Kolom Kiri: Email (atas) & LinkedIn (tepat di bawahnya) -->
+                                <div class="flex flex-col items-start gap-3">
+                                    
+                                    <!-- 1. Tombol Email Kuning -->
+                                    <button type="button" onclick="copyEmail()"
+                                        class="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-[#FACC15] hover:bg-[#EAB308] text-[#11151C] text-sm sm:text-base font-extrabold transition shadow-md cursor-pointer">
+                                        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                        </svg>
+                                        <span>adzkian127@gmail.com</span>
+                                        <span id="copy-badge" class="px-3.5 py-1 rounded-full bg-black/15 text-[#11151C] text-xs font-bold" data-i18n="copy_hint">
+                                            Klik untuk salin
+                                        </span>
+                                    </button>
+
+                                    <!-- 2. Tombol LinkedIn (tepat di bawah Email) -->
+                                    <a href="https://www.linkedin.com/in/adzkia-nifa-adha/" target="_blank" rel="noopener noreferrer"
+                                        class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#0A66C2] hover:bg-[#004182] text-white text-sm sm:text-base font-bold transition shadow-md">
+                                        <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                                        </svg>
+                                        <span>LinkedIn</span>
+                                        <span class="text-xs opacity-80">↗</span>
+                                    </a>
+
+                                </div>
+
+                                <!-- 3. Tombol GitHub (sejajar 1 baris dengan Email) -->
+                                <a href="https://github.com/iamkiaaa" target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border-2 border-[#11151C] dark:border-white hover:bg-[#11151C] hover:text-white dark:hover:bg-white dark:hover:text-[#11151C] text-sm sm:text-base font-extrabold transition">
+                                    <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                                    </svg>
+                                    <span>GitHub</span>
+                                    <span class="text-xs opacity-80">↗</span>
+                                </a>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== MARQUEE PEMISAH 2 ==================== -->
+    <div class="w-full bg-[#BE123C] text-white py-3.5 overflow-hidden border-y border-black/10">
+        <div class="animate-marquee flex items-center gap-8 text-lg sm:text-xl font-extrabold tracking-wider uppercase">
+            <span>PROYEK</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>SERTIFIKAT</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>PROYEK</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>SERTIFIKAT</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>PROYEK</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>SERTIFIKAT</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <!-- Duplikasi untuk looping tanpa putus -->
+            <span>PROYEK</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>SERTIFIKAT</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>PROYEK</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>SERTIFIKAT</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>PROYEK</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>SERTIFIKAT</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <!-- Duplikasi untuk looping tanpa putus -->
+            <span>PROYEK</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>SERTIFIKAT</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>PROYEK</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>SERTIFIKAT</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>PROYEK</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>SERTIFIKAT</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <!-- Duplikasi untuk looping tanpa putus -->
+            <span>PROYEK</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>SERTIFIKAT</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>PROYEK</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>SERTIFIKAT</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>PROYEK</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+            <span>SERTIFIKAT</span>
+            <img src="./assets/svg/charm_north-star.svg" alt="" class="w-5 h-5">
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 3: PROYEK ==================== -->
+    <section id="proyek" class="max-w-6xl mx-auto px-6 py-20">
+        <!-- Judul Kotak Selection Box -->
+        <div class="mb-14">
+            <div class="relative inline-block border-2 border-[#065F46] dark:border-[#34D399] px-7 py-3">
+                <span class="w-2.5 h-2.5 bg-[#065F46] dark:bg-[#34D399] absolute -top-1.5 -left-1.5"></span>
+                <span class="w-2.5 h-2.5 bg-[#065F46] dark:bg-[#34D399] absolute -top-1.5 -right-1.5"></span>
+                <span class="w-2.5 h-2.5 bg-[#065F46] dark:bg-[#34D399] absolute -bottom-1.5 -left-1.5"></span>
+                <span class="w-2.5 h-2.5 bg-[#065F46] dark:bg-[#34D399] absolute -bottom-1.5 -right-1.5"></span>
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-[#065F46] dark:text-[#4ADE80]" data-i18n="projects_title">
+                    Proyek
+                </h2>
+            </div>
+        </div>
+
+        <!-- Grid 2 Kolom Kartu Proyek -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <!-- Proyek 01: PolyGame Cafe -->
+            <article class="flex flex-col justify-between p-6 rounded-3xl border-2 border-[#065F46] dark:border-[#34D399] bg-white/50 dark:bg-white/5 backdrop-blur-sm">
+                <div>
+                    <div class="aspect-video w-full rounded-2xl overflow-hidden bg-[#D1FAE5] dark:bg-white/10 mb-5 border border-black/10">
+                        <img src="./assets/images/proyek-poly-boardgame-cafe.png" alt="Sistem Informasi PolyGame Cafe" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#99F6E4] text-[#11151C] text-xs font-extrabold">01</span>
+                        <span class="text-xs font-bold uppercase tracking-wider opacity-70">WEB APPLICATION</span>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-2">
+                        Sistem Informasi PolyGame Cafe
+                    </h3>
+                    <p class="text-sm leading-relaxed opacity-85 mb-5" data-i18n="proj1_desc">
+                        Aplikasi manajemen operasional kafe dan penyewaan gameboard dengan autentikasi multi-peran, manajemen katalog menu, laporan pendapatan harian, serta otomatisasi kalkulasi slip gaji staf.
+                    </p>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="px-3.5 py-1 rounded-full bg-[#FECACA] text-[#11151C] text-xs font-bold">Laravel</span>
+                        <span class="px-3.5 py-1 rounded-full bg-[#FDE68A] text-[#11151C] text-xs font-bold">MySQL</span>
+                    </div>
+                    <a href="https://github.com/iamkiaaa/Polygame-fork" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-between w-full px-5 py-3 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-sm font-bold transition">
+                        <span data-i18n="view_source">Lihat Sumber Proyek</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Proyek 02: PlayZone -->
+            <article class="flex flex-col justify-between p-6 rounded-3xl border-2 border-[#8B68F4] bg-white/50 dark:bg-white/5 backdrop-blur-sm">
+                <div>
+                    <div class="aspect-video w-full rounded-2xl overflow-hidden bg-[#EDE9FE] dark:bg-white/10 mb-5 border border-black/10">
+                        <img src="./assets/images/proyek-playzone.png" alt="Platform Reservasi PlayZone" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#DDD6FE] text-[#11151C] text-xs font-extrabold">02</span>
+                        <span class="text-xs font-bold uppercase tracking-wider opacity-70">RESERVATION & API</span>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-2">
+                        Platform Reservasi PlayZone
+                    </h3>
+                    <p class="text-sm leading-relaxed opacity-85 mb-5" data-i18n="proj2_desc">
+                        Sistem pemesanan tiket playground secara real-time berdasarkan kategori wahana dan durasi paket waktu, dilengkapi REST API untuk validasi kuota dan pencegahan bentrok jadwal.
+                    </p>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="px-3.5 py-1 rounded-full bg-[#FECACA] text-[#11151C] text-xs font-bold">Laravel</span>
+                        <span class="px-3.5 py-1 rounded-full bg-[#93C5FD] text-[#11151C] text-xs font-bold">REST API</span>
+                        <span class="px-3.5 py-1 rounded-full bg-[#A7F3D0] text-[#11151C] text-xs font-bold">MongoDB</span>
+                    </div>
+                    <a href="https://github.com/iamkiaaa/Api-Playzone" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-between w-full px-5 py-3 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-sm font-bold transition">
+                        <span data-i18n="view_source">Lihat Sumber Proyek</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Proyek 03: Virtual Reality EduAgro -->
+            <article class="flex flex-col justify-between p-6 rounded-3xl border-2 border-[#0EA5E9] bg-white/50 dark:bg-white/5 backdrop-blur-sm">
+                <div>
+                    <div class="aspect-video w-full rounded-2xl overflow-hidden bg-[#E0F2FE] dark:bg-white/10 mb-5 border border-black/10">
+                        <img src="./assets/images/proyek-nalarruang.png" alt="Sistem Informasi NalarRuang" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#BAE6FD] text-[#11151C] text-xs font-extrabold">03</span>
+                        <span class="text-xs font-bold uppercase tracking-wider opacity-70">Sistem Informasi Geografis</span>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-2">
+                        NalarRuang: Sistem Informasi Geografis
+                    </h3>
+                    <p class="text-sm leading-relaxed opacity-85 mb-5" data-i18n="proj3_desc">
+                        Platform WebGIS analitik tata ruang independen untuk Jabodetabek yang menyatukan data risiko banjir, mobilitas, dan fasilitas dalam satu peta multi-layer. Calon pembeli/pengembang properti/penyewa hunian dapat menilai kelayakan kawasan dengan data objektif, bukan hanya klaim penjual.
+                    </p>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="px-3.5 py-1 rounded-full bg-[#FECACA] text-[#11151C] text-xs font-bold">Laravel</span>
+                        <span class="px-3.5 py-1 rounded-full bg-[#BEF264] text-[#11151C] text-xs font-bold">Leaflet</span>
+                        <span class="px-3.5 py-1 rounded-full bg-[#BAE6FD] text-[#11151C] text-xs font-bold">Tailwind CSS</span>
+                        <span class="px-3.5 py-1 rounded-full bg-[#99F6E4] text-[#11151C] text-xs font-bold">PostgreSQL</span>
+                    </div>
+                    <a href="https://nalarruang.onrender.com/" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-between w-full px-5 py-3 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-sm font-bold transition">
+                        <span data-i18n="view">Lihat Proyek</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Proyek 04: SignaCheck / SIDIKTA -->
+            <article class="flex flex-col justify-between p-6 rounded-3xl border-2 border-[#0EA5E9] bg-white/50 dark:bg-white/5 backdrop-blur-sm">
+                <div>
+                    <div class="aspect-video w-full rounded-2xl overflow-hidden bg-[#E0F2FE] dark:bg-white/10 mb-5 border border-black/10">
+                        <img src="./assets/images/proyek-signacheck.png" alt="SignaCheck — Pendeteksi Tanda Tangan Palsu Berbasis Web" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex items-center gap-2.5 mb-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#BAE6FD] text-[#11151C] text-xs font-extrabold">04</span>
+                        <span class="text-xs font-bold uppercase tracking-wider opacity-70">AI & COMPUTER VISION WEB</span>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-2">
+                        SignaCheck (SIDIKTA) — Deteksi Keaslian Tanda Tangan
+                    </h3>
+                    <p class="text-sm leading-relaxed opacity-85 mb-5" data-i18n="proj4_desc">
+                        Sistem verifikasi keaslian tanda tangan berbasis web dari foto kamera HP menggunakan arsitektur Siamese CNN, pra-pemrosesan citra (cek kualitas & pembersihan noise), serta Explainable AI (Occlusion Map) untuk mengklasifikasikan status asli, belum yakin, atau palsu.
+                    </p>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-2 mb-5">
+                        <span class="px-3.5 py-1 rounded-full bg-[#FDE68A] text-[#11151C] text-xs font-bold">Python</span>
+                        <span class="px-3.5 py-1 rounded-full bg-[#C4B5FD] text-[#11151C] text-xs font-bold">Siamese CNN</span>
+                        <span class="px-3.5 py-1 rounded-full bg-[#93C5FD] text-[#11151C] text-xs font-bold">Computer Vision</span>
+                    </div>
+                    <a href="https://github.com/dounfi/pendeteksi-ttd" target="_blank" rel="noopener noreferrer"
+                       class="flex items-center justify-between w-full px-5 py-3 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-sm font-bold transition">
+                        <span data-i18n="view_source">Lihat Sumber Proyek</span>
+                        <span>↗</span>
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ==================== SECTION 4: SERTIFIKAT ==================== -->
+    <section id="sertifikat" class="max-w-6xl mx-auto px-6 py-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <div>
+                <h2 class="text-4xl sm:text-5xl font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-3" data-i18n="certs_title">
+                    Sertifikat
+                </h2>
+                <p class="text-sm sm:text-base opacity-80" data-i18n="certs_subtitle">
+                    Dokumentasi sertifikasi kompetensi, prestasi kompetisi, serta pengalaman kepanitiaan.
+                </p>
+            </div>
+
+            <!-- Tombol Filter Kategori Sertifikat -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="filterCerts('all', this)" class="cert-filter-btn active px-4 py-2 rounded-full bg-[#065F46] text-white text-xs sm:text-sm font-bold transition cursor-pointer" data-i18n="filter_all">
+                    Semua (7)
+                </button>
+                <button onclick="filterCerts('prestasi', this)" class="cert-filter-btn px-4 py-2 rounded-full border-2 border-[#065F46] dark:border-[#34D399] text-xs sm:text-sm font-bold hover:bg-[#065F46] hover:text-white transition cursor-pointer" data-i18n="filter_award">
+                    Kompetensi & Prestasi
+                </button>
+                <button onclick="filterCerts('panitia', this)" class="cert-filter-btn px-4 py-2 rounded-full border-2 border-[#065F46] dark:border-[#34D399] text-xs sm:text-sm font-bold hover:bg-[#065F46] hover:text-white transition cursor-pointer" data-i18n="filter_org">
+                    Kepanitiaan
+                </button>
+            </div>
+        </div>
+
+        <!-- Grid 3 Kolom untuk 7 Sertifikat -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Sertifikat 01: BNSP Junior Web Developer -->
+            <article data-category="prestasi" class="cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#3B82F6] bg-white/50 dark:bg-white/5">
+                <div>
+                    <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#E0E7FF] dark:bg-white/10 mb-4 border border-black/10">
+                        <img src="./assets/images/sertifikat-bnsp.jpeg" alt="Sertifikat BNSP Junior Web Developer" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1">
+                        Sertifikasi Kompetensi Junior Web Developer
+                    </h3>
+                    <p class="text-xs opacity-75 mb-4">
+                        Badan Nasional Sertifikasi Profesi (BNSP) · 2024 – 2027
+                    </p>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-0.5 rounded-full bg-[#BFDBFE] text-[#11151C] text-xs font-bold">Kompetensi</span>
+                        <span class="px-3 py-0.5 rounded-full bg-[#FDE68A] text-[#11151C] text-xs font-bold">BNSP</span>
+                    </div>
+                    <button onclick="openCertModal('./assets/images/sertifikat-bnsp.jpeg', 'Sertifikasi Kompetensi Junior Web Developer — BNSP')"
+                        class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                        <span data-i18n="view_cert">Lihat Sertifikat</span>
+                        <span>↗</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Sertifikat 02: Juara 2 Esai Marine Science Writing -->
+            <article data-category="prestasi" class="cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#10B981] bg-white/50 dark:bg-white/5">
+                <div>
+                    <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#D1FAE5] dark:bg-white/10 mb-4 border border-black/10">
+                        <img src="./assets/images/Adzkia_Nifa_Adha_Juara-2_Individu.png" alt="Juara 2 Esai Marine Science Writing 2025" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1">
+                        Juara 2 — Esai Marine Science Writing 2025
+                    </h3>
+                    <p class="text-xs opacity-75 mb-4">
+                        Universitas Trunojoyo Madura · Tingkat Nasional · 2025
+                    </p>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-0.5 rounded-full bg-[#A7F3D0] text-[#11151C] text-xs font-bold">Prestasi</span>
+                        <span class="px-3 py-0.5 rounded-full bg-[#FDE68A] text-[#11151C] text-xs font-bold">Juara 2</span>
+                    </div>
+                    <button onclick="openCertModal('./assets/images/Adzkia_Nifa_Adha_Juara-2_Individu.png', 'Juara 2 — Esai Marine Science Writing 2025')"
+                        class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                        <span data-i18n="view_cert">Lihat Sertifikat</span>
+                        <span>↗</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Sertifikat 03: Best Presentation IMBUSION 2025 -->
+            <article data-category="prestasi" class="cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#8B68F4] bg-white/50 dark:bg-white/5">
+                <div>
+                    <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#EDE9FE] dark:bg-white/10 mb-4 border border-black/10">
+                        <img src="./assets/images/Adzkia_Nifa_Adha_Best_Presentation.png" alt="Best Presentation IMBUSION 2025" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1">
+                        Best Presentation — IMBUSION 2025
+                    </h3>
+                    <p class="text-xs opacity-75 mb-4">
+                        Universitas Negeri Surabaya (UNESA) · Tingkat Nasional · 2025
+                    </p>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-0.5 rounded-full bg-[#DDD6FE] text-[#11151C] text-xs font-bold">Prestasi</span>
+                        <span class="px-3 py-0.5 rounded-full bg-[#FDE68A] text-[#11151C] text-xs font-bold">Best Presentation</span>
+                    </div>
+                    <button onclick="openCertModal('./assets/images/Adzkia_Nifa_Adha_Best_Presentation.png', 'Best Presentation — IMBUSION 2025')"
+                        class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                        <span data-i18n="view_cert">Lihat Sertifikat</span>
+                        <span>↗</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Sertifikat 04: Silver Medal -->
+            <article data-category="prestasi" class="cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#0EA5E9] bg-white/50 dark:bg-white/5">
+                <div>
+                    <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#E0F2FE] dark:bg-white/10 mb-4 border border-black/10">
+                        <img src="./assets/images/Adzkia_Nifa_Adha_Silver_Medal.png" alt="Silver Medal Competition" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1">
+                        Silver Medal — Kompetisi Karya Ilmiah / Esai
+                    </h3>
+                    <p class="text-xs opacity-75 mb-4">
+                        Penghargaan Medali Perak · Tingkat Nasional
+                    </p>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-0.5 rounded-full bg-[#BAE6FD] text-[#11151C] text-xs font-bold">Prestasi</span>
+                        <span class="px-3 py-0.5 rounded-full bg-[#E2E8F0] text-[#11151C] text-xs font-bold">Silver Medal</span>
+                    </div>
+                    <button onclick="openCertModal('./assets/images/Adzkia_Nifa_Adha_Silver_Medal.png', 'Silver Medal — Kompetisi Karya Ilmiah / Esai')"
+                        class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                        <span data-i18n="view_cert">Lihat Sertifikat</span>
+                        <span>↗</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Sertifikat 05: Kepala Divisi PR & Relationship -->
+            <article data-category="panitia" class="cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#FB7185] bg-white/50 dark:bg-white/5">
+                <div>
+                    <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#FFE4E6] dark:bg-white/10 mb-4 border border-black/10">
+                        <img src="./assets/images/Adzkia_Nifa_Adha_Kadiv.png" alt="Kepala Divisi Micro Technology Education" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1">
+                        Kepala Divisi PR & Relationship — MTE
+                    </h3>
+                    <p class="text-xs opacity-75 mb-4">
+                        Micro Technology Education · Sekolah Vokasi IPB
+                    </p>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-0.5 rounded-full bg-[#FECDD3] text-[#11151C] text-xs font-bold">Kepanitiaan</span>
+                        <span class="px-3 py-0.5 rounded-full bg-[#FDE68A] text-[#11151C] text-xs font-bold">Kepala Divisi</span>
+                    </div>
+                    <button onclick="openCertModal('./assets/images/Adzkia_Nifa_Adha_Kadiv.png', 'Kepala Divisi PR & Relationship — Micro Technology Education')"
+                        class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                        <span data-i18n="view_cert">Lihat Sertifikat</span>
+                        <span>↗</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Sertifikat 06: Staff Divisi Dokumentasi & Dekorasi -->
+            <article data-category="panitia" class="cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#F97316] bg-white/50 dark:bg-white/5">
+                <div>
+                    <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#FFEDD5] dark:bg-white/10 mb-4 border border-black/10">
+                        <img src="./assets/images/Adzkia_Nifa_Adha_Staff_DD.png" alt="Staff Divisi Dokumentasi & Dekorasi" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1">
+                        Staff Divisi Dokumentasi & Dekorasi
+                    </h3>
+                    <p class="text-xs opacity-75 mb-4">
+                        Ormawa Expo · BEM Sekolah Vokasi IPB
+                    </p>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-0.5 rounded-full bg-[#FED7AA] text-[#11151C] text-xs font-bold">Kepanitiaan</span>
+                        <span class="px-3 py-0.5 rounded-full bg-[#E0F2FE] text-[#11151C] text-xs font-bold">Staff DD</span>
+                    </div>
+                    <button onclick="openCertModal('./assets/images/Adzkia_Nifa_Adha_Staff_DD.png', 'Staff Divisi Dokumentasi & Dekorasi — Ormawa Expo BEM SV IPB')"
+                        class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                        <span data-i18n="view_cert">Lihat Sertifikat</span>
+                        <span>↗</span>
+                    </button>
+                </div>
+            </article>
+
+            <!-- Sertifikat 07: Staff Divisi Acara -->
+            <article data-category="panitia" class="cert-card flex flex-col justify-between p-5 rounded-3xl border-2 border-[#14B8A6] bg-white/50 dark:bg-white/5">
+                <div>
+                    <div class="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#CCFBF1] dark:bg-white/10 mb-4 border border-black/10">
+                        <img src="./assets/images/Adzkia_Nifa_Adha_Staff_Acara.png" alt="Staff Divisi Acara" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-lg font-extrabold text-[#065F46] dark:text-[#4ADE80] mb-1">
+                        Staff Divisi Acara PPRW
+                    </h3>
+                    <p class="text-xs opacity-75 mb-4">
+                        Kepanitiaan Pemilihan Raya Wilayah Sekolah Vokasi IPB · DPM Sekolah Vokasi IPB 2024
+                    </p>
+                </div>
+                <div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-0.5 rounded-full bg-[#99F6E4] text-[#11151C] text-xs font-bold">Kepanitiaan</span>
+                        <span class="px-3 py-0.5 rounded-full bg-[#FEF08A] text-[#11151C] text-xs font-bold">Staff Acara</span>
+                    </div>
+                    <button onclick="openCertModal('./assets/images/Adzkia_Nifa_Adha_Staff_Acara.png', 'Staff Divisi Acara')"
+                        class="flex items-center justify-between w-full px-4 py-2.5 rounded-xl bg-[#065F46] hover:bg-[#047857] text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+                        <span data-i18n="view_cert">Lihat Sertifikat</span>
+                        <span>↗</span>
+                    </button>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ==================== FLOATING BUTTON CV (GLASS EFFECT) ==================== -->
+    <a href="https://drive.google.com/file/d/1Bb62dZcqpPiyxfJlDxxcklbbJva1KK1p/view?usp=sharing" target="_blank" rel="noopener noreferrer" aria-label="Lihat CV di Google Drive"
+       class="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-5 py-3 rounded-full bg-white/40 dark:bg-white/10 backdrop-blur-xl border border-white/70 dark:border-white/20 shadow-xl shadow-black/10 hover:scale-105 hover:bg-white/60 dark:hover:bg-white/20 transition-all duration-300 group">
+        
+        <!-- Ikon Dokumen / CV -->
+        <span class="w-8 h-8 rounded-full bg-[#065F46] dark:bg-[#4ADE80] text-white dark:text-[#11151C] flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline stroke-linecap="round" stroke-linejoin="round" points="14 2 14 8 20 8"></polyline>
+                <line stroke-linecap="round" stroke-linejoin="round" x1="16" y1="13" x2="8" y2="13"></line>
+                <line stroke-linecap="round" stroke-linejoin="round" x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+        </span>
+
+        <!-- Teks Label -->
+        <span class="text-xs sm:text-sm font-extrabold tracking-tight pr-1" data-i18n="floating_cv">
+            Lihat CV
+        </span>
+
+        <!-- Panah Kecil -->
+        <span class="text-xs font-bold opacity-70 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
+            ↗
+        </span>
+    </a>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-black/10 dark:border-white/10 py-8 text-center text-xs sm:text-sm opacity-75">
+        <p>© 2026 Adzkia Nifa Adha. Built with HTML, Tailwind CSS & Vanilla JS.</p>
+    </footer>
+
+    <!-- ==================== MODAL LIGHTBOX SERTIFIKAT ==================== -->
+    <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+        <div class="relative max-w-3xl w-full bg-[#F7F5E8] dark:bg-[#1E2430] rounded-2xl p-4 sm:p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h4 id="cert-modal-title" class="font-extrabold text-base sm:text-lg text-[#065F46] dark:text-[#4ADE80]"></h4>
+                <button id="close-cert-modal" class="w-9 h-9 rounded-full bg-black/10 dark:bg-white/10 flex items-center justify-center font-bold hover:scale-105 transition cursor-pointer">
+                    ✕
+                </button>
+            </div>
+            <img id="cert-modal-img" src="" alt="Preview Sertifikat" class="w-full max-h-[75vh] object-contain rounded-xl border border-black/10">
+        </div>
+    </div>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<svg width="614" height="712" viewBox="0 0 614 712" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M486.745 94.1237C459.73 198.623 329.52 416.158 195.006 441.575C90.5827 462.569 63.1472 329.017 104.602 253.801C150.229 169.663 309.911 187.739 363.343 269.782C410.948 342.711 313.464 470.859 352.11 541.616C384.007 599.241 494.142 541.349 479.472 472.054C466.687 408.796 369.32 426.926 321.77 507.026C284.507 572.321 225.786 609.198 116.614 617.099" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint0_linear_55_173)"/>
+<defs>
+<linearGradient id="paint0_linear_55_173" x1="311.778" y1="90.7566" x2="301.58" y2="620.659" gradientUnits="userSpaceOnUse">
+<stop stop-color="#9553E4"/>
+<stop offset="0.48" stop-color="#D64AB4"/>
+<stop offset="0.73" stop-color="#ED4E94"/>
+<stop offset="1" stop-color="#F77970"/>
+</linearGradient>
+</defs>
+</svg>
